@@ -33,5 +33,5 @@ There is no test suite, linter, or formatter configured. The verification steps 
 
 - Page sources: `src/content/docs/<section>/<slug>.md` (home page is `src/content/docs/index.mdx`).
 - Starlight components such as `<CardGrid>` and `<Card>` are available in `.mdx` files; inter-page links use absolute path style (`/guides/install-mods/`).
-- Documentation prose is written in Ukrainian (see README.md); frontmatter keys are English.
+- Documentation prose is written in English (see src); frontmatter keys are English.
 - The site is published at github.com/kotykua/litemc-docs; links to the library repo appear in `astro.config.mjs` and README.md.
