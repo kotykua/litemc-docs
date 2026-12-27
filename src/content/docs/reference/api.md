@@ -103,4 +103,4 @@ Downloads are retried up to three times on transient failures (`408`, `429`, `5x
 
 ## Detailed reference
 
-The complete, source-generated documentation — including every exception, internal helper and parameter contract — is at [javadoc.io](https://javadoc.io/doc/io.github.kotykua/litemc). The full public API surface of LiteMC is summarized above; every non-public class in the package is an implementation detail and can change between versions.
+The complete, source-generated documentation — including every exception, internal helper and parameter contract — is at [javadoc.io](https://javadoc.io/doc/io.github.kotykua). The full public API surface of LiteMC is summarized above; every non-public class in the package is an implementation detail and can change between versions.
