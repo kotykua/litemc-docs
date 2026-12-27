@@ -1,0 +1,72 @@
+---
+title: LiteMC
+description: 'Create your own Minecraft: Java Edition launcher with LiteMC — install vanilla and modded clients, support Forge, NeoForge, Fabric, Quilt and LiteLoader, OptiFine, Modrinth and CurseForge content, modpacks, Temurin JDKs and Microsoft accounts.'
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# LiteMC
+
+**LiteMC is a Java library for building your own Minecraft: Java Edition launcher.** It installs vanilla and modded clients into isolated game directories and launches them with an offline nickname or a Microsoft account — no bundled launcher executable, just the building blocks for *your* launcher.
+
+<CardGrid>
+	<Card title="Create your own launcher" link="/guides/create-a-launcher/" icon="layout">
+		Step by step: add the dependency, resolve a version, install the client and launch the game.
+	</Card>
+	<Card title="Install loaders and OptiFine" link="/guides/install-loaders/" icon="puzzle">
+		Forge, NeoForge, Fabric, Quilt, LiteLoader and OptiFine from their official catalogs.
+	</Card>
+	<Card title="Install mods and modpacks" link="/guides/install-mods/" icon="module">
+		Modrinth and CurseForge content, plus .mrpack modpacks with dependency installation.
+	</Card>
+	<Card title="Accounts and launch options" link="/guides/accounts/" icon="user">
+		Microsoft sign-in (OAuth 2.0 + PKCE), saved accounts, offline nicknames and launch options.
+	</Card>
+	<Card title="API overview" link="/reference/api/" icon="document">
+		Public classes, exceptions and what can fail.
+	</Card>
+</CardGrid>
+
+## Features
+
+- **Vanilla clients** — any version from Mojang's manifest (release, snapshot, old versions), with SHA-1-verified downloads.
+- **Mod loaders** — Forge, NeoForge, Fabric, Quilt and LiteLoader via their official metadata APIs and installers.
+- **OptiFine** — build discovery via BMCLAPI with server-checksum verification and installer-JAR validation; local installer JARs work too.
+- **Modrinth content** — mods, resource packs, data packs, shaders and modpacks installed into the right game folder automatically.
+- **CurseForge content** — mods, modpacks, resource packs, shaders, worlds and data packs (requires a CurseForge API key).
+- **Temurin JDKs** — fetch Eclipse Temurin JDKs from Adoptium, either a specific major version or the one a game version requires.
+- **Microsoft accounts** — browser sign-in (OAuth 2.0 + PKCE), Xbox Live / XSTS token exchange, persisted accounts with token refresh.
+- **Client launch** — offline nickname or online account; `LaunchOptions` controls heap size, window resolution and extra JVM flags.
+- **Reliable downloads** — 16 parallel downloads, MD5/SHA-1/SHA-256 + size verification, atomic file replacement, retries, HTTPS-only redirect chains.
+
+## Quick taste
+
+```java
+var launcher = new MinecraftLauncher(Path.of("launcher-data", "cache"));
+
+var installation = launcher.install("1.20.1",
+    Path.of("instances", "vanilla"),
+    progress -> System.out.printf("%d/%d %s%n",
+        progress.completed(), progress.total(), progress.file()));
+
+var options = new LaunchOptions(Path.of("jdk", "bin", "java"), 2048);
+Process game = installation.launch(options, "Player");
+```
+
+The shared cache means metadata, libraries and assets are downloaded once and reused across versions and instances.
+
+## Guides
+
+- [Create your own launcher](/guides/create-a-launcher/) — full step-by-step tutorial.
+- [Install a version](/guides/install-a-version/) — version catalog and installation flow.
+- [Install loaders](/guides/install-loaders/) — Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine.
+- [Install mods](/guides/install-mods/) — Modrinth and CurseForge.
+- [Install modpacks](/guides/modpacks/) — `.mrpack` modpacks with dependencies.
+- [Accounts (Microsoft)](/guides/accounts/) — sign-in, saved accounts, offline nicknames.
+- [JDKs](/guides/jdks/) — Temurin JDK management via Adoptium.
+- [Launch options](/guides/launch-options/) — heap, resolution, extra JVM arguments.
+
+## Reference
+
+- [API overview](/reference/api/) — public classes, errors and limits.
+- [Cache layout](/reference/cache-layout/) — what LiteMC stores and where.
