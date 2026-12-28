@@ -23,7 +23,7 @@ LiteMC is a **library**, not a finished launcher: it gives you the installation 
 
 ## Step 1 — Add the dependency
 
-LiteMC is on [Maven Central](https://central.sonatype.com/artifact/io.github.kotykua/litemc), so no extra repositories are needed.
+LiteMC is on [Maven Central](https://central.sonatype.com/artifact/io.github.kotykua/litemc), so no extra repositories are needed. Use the [latest published version](https://central.sonatype.com/artifact/io.github.kotykua/litemc) in the snippets below.
 
 ```kotlin
 // build.gradle.kts
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.kotykua:litemc:1.0.6")
+    implementation("io.github.kotykua:litemc:<latest>")
 }
 ```
 
@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.kotykua:litemc:1.0.6'
+    implementation 'io.github.kotykua:litemc:<latest>'
 }
 ```
 
@@ -52,7 +52,7 @@ dependencies {
 <dependency>
     <groupId>io.github.kotykua</groupId>
     <artifactId>litemc</artifactId>
-    <version>1.0.6</version>
+    <version><latest></version>
 </dependency>
 ```
 
