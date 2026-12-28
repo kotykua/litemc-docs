@@ -8,6 +8,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'LiteMC',
+			logo: {
+				src: './src/assets/logo.svg',
+				alt: 'LiteMC logo',
+			},
 			description: 'Create your own Minecraft: Java Edition launcher with LiteMC — install vanilla and modded clients, support Forge, NeoForge, Fabric, Quilt and LiteLoader, OptiFine, Modrinth and CurseForge content, modpacks, Temurin JDKs and Microsoft accounts.',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/kotykua/litemc' }],
 			sidebar: [
