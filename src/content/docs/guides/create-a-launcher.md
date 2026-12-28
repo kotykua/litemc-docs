@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.kotykua:litemc:1.0.4")
+    implementation("io.github.kotykua:litemc:1.0.6")
 }
 ```
 
@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.kotykua:litemc:1.0.4'
+    implementation 'io.github.kotykua:litemc:1.0.6'
 }
 ```
 
@@ -52,7 +52,7 @@ dependencies {
 <dependency>
     <groupId>io.github.kotykua</groupId>
     <artifactId>litemc</artifactId>
-    <version>1.0.4</version>
+    <version>1.0.6</version>
 </dependency>
 ```
 

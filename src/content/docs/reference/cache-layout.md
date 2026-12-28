@@ -28,11 +28,12 @@ launcher-data/
 │   │   ├── liteloader/...
 │   │   └── optifine/<mc>/<hash>/← OptiFine installer JARs
 │   ├── jdks/
-│   │   └── temurin-17/
-│   │       ├── .installed       ← marker: JDK is complete
+│   │   └── temurin-17.0.5+8/   ← full release version, e.g. 17.0.5+8
+│   │       ├── .installed     ← marker: JDK is complete
 │   │       └── bin/java ...
 │   ├── modpacks/<versionId>/    ← cached .mrpack archives
-│   ├── installers/              ← loader installer JARs in transit
+│   ├── installers/              ← loader/OptiFine installer JARs and JDK archives in transit
+│   ├── natives/                 ← extracted natives while the game runs
 │   ├── metadata/                ← loader + manifest metadata cache
 │   └── accounts/
 │       └── microsoft/<uuid>.json ← saved Microsoft accounts
@@ -55,11 +56,12 @@ launcher-data/
 | `assets/objects/` | Asset blobs stored by the first two chars of their SHA-1 |
 | `assets/log_configs/` | Per-version logging configuration |
 | `loaders/` | Loader metadata and installer JARs, isolated per loader and version |
-| `jdks/` | Installed Temurin JDKs (`temurin-<major>`) |
+| `jdks/` | Installed Temurin JDKs (`temurin-<release version>`, e.g. `temurin-17.0.5+8`) |
 | `modpacks/` | Cached `.mrpack` archives — reused when checksum matches |
-| `installers/` | Installer JARs being prepared for Forge/NeoForge/OptiFine |
+| `installers/` | Loader and OptiFine installer JARs, JDK archives being prepared |
 | `metadata/` | Cached loader catalogs and the Mojang manifest |
 | `accounts/microsoft/` | Saved Microsoft accounts, one JSON per UUID |
+| `natives/` | Temporary natives directories while the game runs |
 
 ### Game directories
 

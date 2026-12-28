@@ -36,7 +36,7 @@ List<Path> files = launcher.installModrinth("mod", "sodium", "1.20.1",
         Path.of("instances", "fabric"));
 ```
 
-`installModrinth` picks the newest **release**-channel version (falling back to the first available version), downloads its files — verified by SHA-1/SHA-512 checksum and size — and returns the installed paths. A progress listener can be added as the last argument:
+`installModrinth` picks the newest **release**-channel version (falling back to the first available version), downloads its files — verified by SHA-1 checksum (when provided) and size — and returns the installed paths. A progress listener can be added as the last argument:
 
 ```java
 List<Path> files = launcher.installModrinth("mod", "sodium", "1.20.1", gameDir,

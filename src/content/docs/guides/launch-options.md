@@ -47,7 +47,7 @@ Process game = installation.launch(options, account);    // Microsoft account
 - The executable becomes the first word of the command line; `-Xmx<N>M` and your extra JVM arguments are added.
 - For **modern** versions (structured `arguments` in the metadata), JVM arguments are resolved from the version metadata — your `-Djava.library.path` is not needed.
 - For **legacy** versions, `-Djava.library.path=<natives>` and `-cp <classpath>` are added, and `resolution` adds `--width`/`--height` game arguments.
-- Natives are extracted into a temporary directory under the game directory's `natives` root, used as `java.library.path`, and cleaned up automatically when the game process exits.
+- Natives are extracted into a temporary directory under the cache directory's `natives/` root (`cache/natives/run-*`), used as `java.library.path`, and cleaned up automatically when the game process exits.
 - `launcher_name` is fixed to `"LiteMC"` and `launcher_version` to `"1.0"` in launch variables.
 
 ## Errors at launch time
